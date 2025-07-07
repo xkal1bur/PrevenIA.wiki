@@ -15,5 +15,7 @@ Esta es la wiki oficial de _PrevenIA_, un proyecto desarrollado para el curso de
 
 Si quieres deployar este repositorio, visita [Deploy](Deploy)
 
+Para ver nuestras [consideraciones éticas](Consideraciones-éticas.md)
+
 
 
