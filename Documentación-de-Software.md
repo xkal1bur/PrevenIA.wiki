@@ -1,4 +1,4 @@
-# Documentación de Software 
+# Documentación de Software - PrevenIA
 
 ## 1. Arquitectura del Sistema
 
@@ -85,9 +85,9 @@ El backend es el núcleo del sistema, exponiendo una API robusta y realizando la
 - Acceso a internet para descargar dependencias y para las llamadas a la API de NVIDIA NIM.
 - Puertos abiertos para desarrollo local: `3000` (Frontend), `8000` (Backend), `5432` (PostgreSQL).
 
-## 3. Instalación y Configuración
+## 3. Configuración del Entorno de Desarrollo
 
-### Instalación local (desarrollo)
+Esta sección asume que las herramientas de software listadas en los requisitos ya están instaladas.
 
 1.  **Clonar el repositorio:**
     ```bash
@@ -104,36 +104,27 @@ El backend es el núcleo del sistema, exponiendo una API robusta y realizando la
 
     # --- Credenciales de AWS (para acceso a S3 y Aurora) ---
     AWS_REGION=us-east-1
-    S3_BUCKET_NAME=prevenia-bucket-339712906940-1750164681373 # Reemplazar con tu bucket
+    S3_BUCKET_NAME=tu-nombre-de-bucket-s3
     AWS_ACCESS_KEY_ID=TU_ACCESS_KEY
     AWS_SECRET_ACCESS_KEY=TU_SECRET_KEY
     AWS_SESSION_TOKEN=TU_SESSION_TOKEN # Opcional, si usas credenciales temporales
 
-    # --- Configuración de Aurora (Opcional, si se usa Aurora) ---
-    AURORA_SECRET_ARN=ARN_DEL_SECRETO_EN_SECRETS_MANAGER
-    AURORA_HOST=ENDPOINT_DEL_CLUSTER_AURORA
-    AURORA_PORT=5432
+    # --- Configuración de Aurora (Opcional, si se usa Aurora en la nube) ---
+    # Descomentar y rellenar solo si se ha desplegado el stack de CDK
+    # AURORA_SECRET_ARN=ARN_DEL_SECRETO_EN_SECRETS_MANAGER
+    # AURORA_HOST=ENDPOINT_DEL_CLUSTER_AURORA
+    # AURORA_PORT=5432
 
     # --- API Key de NVIDIA ---
     NVIDIA_NIM_KEY=TU_API_KEY_DE_NVIDIA
     ```
 
-3.  **Instalar BLAST+:**
-    Asegúrate de que el toolkit BLAST+ esté instalado en tu sistema y sea accesible desde la terminal.
-    - *En Ubuntu/Debian:* `sudo apt-get install ncbi-blast+`
-    - *En macOS (con Homebrew):* `brew install blast`
-
-4.  **Construir y ejecutar los contenedores:**
-    Desde la raíz del proyecto (`xkal1bur-prevenia/`):
+3.  **Ejecutar la Aplicación:**
+    Con Docker y Docker Compose funcionando, levanta todos los servicios desde la raíz del proyecto:
     ```bash
     docker-compose up --build
     ```
-    Esto levantará el frontend en `http://localhost:3000` y el backend en `http://localhost:8000`.
-
-### Configuración de base de datos
-
-- **Local:** La configuración por defecto en `docker-compose.yml` levanta un contenedor PostgreSQL y conecta el backend a él. La base de datos se llamará `prevenia` con usuario `postgres` y contraseña `1234`.
-- **Cloud (Aurora):** Para usar Aurora, debes desplegar primero el stack de CDK. El backend (`app/database.py`) intentará automáticamente conectarse a Aurora si las variables `AWS_REGION` y `AURORA_SECRET_ARN` están definidas en el `.env`.
+    La aplicación estará disponible en `http://localhost:3000` (Frontend) y `http://localhost:8000` (Backend).
 
 ### Configuración de modelos de ML
 
@@ -143,16 +134,12 @@ El backend es el núcleo del sistema, exponiendo una API robusta y realizando la
     2.  Ejecuta el script `model_training.py` desde dentro de la carpeta `backend/app/models/`.
     3.  Esto generará nuevos modelos en la carpeta `ml_results/models/`.
 
-### Servicios externos
+### Configuración de Servicios en la Nube (AWS)
 
-- **AWS (S3 y Aurora):**
-    1.  Navega a la carpeta `aws-cloud/`.
-    2.  Instala las dependencias: `npm install`.
-    3.  Despliega el stack de CDK: `cdk deploy`. **Nota:** El stack está configurado para usar un rol de IAM llamado `LabRole`. Puede que necesites ajustar esto en `aws-cloud/lib/aws-cloud-stack.ts`.
-    4.  Una vez desplegado, obtén el nombre del bucket S3, el endpoint de Aurora y el ARN del secreto para configurar el archivo `.env` del backend.
-- **NVIDIA NIM:**
-    1.  Obtén una API Key desde el portal de desarrolladores de NVIDIA.
-    2.  Añade la clave a la variable `NVIDIA_NIM_KEY` en el archivo `.env` del backend.
+1.  Navega a la carpeta `aws-cloud/`.
+2.  Instala las dependencias: `npm install`.
+3.  Despliega el stack de CDK: `cdk deploy`. **Nota:** El stack está configurado para usar un rol de IAM llamado `LabRole`. Puede que necesites ajustar esto en `aws-cloud/lib/aws-cloud-stack.ts`.
+4.  Una vez desplegado, obtén el nombre del bucket S3, el endpoint de Aurora y el ARN del secreto para configurar el archivo `.env` del backend.
 
 ## 4. Uso de la Aplicación
 
@@ -180,7 +167,7 @@ El backend es el núcleo del sistema, exponiendo una API robusta y realizando la
 
 ## 5. API Reference
 
-La API está disponible en `http://localhost:8000`. Todos los endpoints (excepto login/register) requieren un token `Bearer` en la cabecera `Authorization`.
+La API está disponible en `http://localhost:8000/docs` (documentación interactiva de Swagger). Todos los endpoints (excepto login/register) requieren un token `Bearer` en la cabecera `Authorization`.
 
 ### Autenticación
 - `POST /register/doctor`: Registra un nuevo doctor.
