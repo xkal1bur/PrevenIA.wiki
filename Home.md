@@ -7,9 +7,9 @@ Esta es la wiki oficial de _PrevenIA_, un proyecto desarrollado para el curso de
 ## Guía de usuario
 
 * [Case Studies y Use Cases](Case-Studies-y-Use-Cases)
-* [Documentación General (in progress)](Documentación-General)
-* [Documentación de Software (in progress)](Documentación-de-Software)
-* [Documentación de Modelos (in progress)](Documentación-de-Modelos)
+* [Documentación General](Documentación-General)
+* [Documentación de Software](Documentación-de-Software)
+* [Documentación de Modelos](Documentación-de-Modelos)
 
 ## Deploy
 
